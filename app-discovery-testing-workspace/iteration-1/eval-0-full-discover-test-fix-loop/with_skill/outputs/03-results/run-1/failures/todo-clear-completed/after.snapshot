@@ -1,5 +1,0 @@
-list "Todos" (5 rows — UNCHANGED, stale), "4 items left" (unchanged)
- ... identical to before.snapshot including checked "QA Clear Done Fixture"
-localStorage taskboard.todos: 4 entries — "QA Clear Done Fixture" REMOVED (save ran)
-console: Uncaught ReferenceError: renderList is not defined (app.js:125:3)
-=> data layer updated, UI refresh crashed

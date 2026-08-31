@@ -1,9 +1,0 @@
-{
-  "frontier": [],
-  "visited": ["http://127.0.0.1:4173/index.html", "http://127.0.0.1:4173/stats.html", "todos--delete-confirm-dialog (DOM-captured, opener broken)"],
-  "skipped": [
-    {"element": "form 'add todo' real submission", "reason": "behind form submission — Phase 3 backfills"},
-    {"element": "checkbox toggle / Clear completed / dialog Confirm", "reason": "mutating-destructive — not probed in discovery"}
-  ],
-  "status": "complete"
-}

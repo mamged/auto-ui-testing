@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskBoard — Todos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <span class="brand">TaskBoard</span>
+    <a href="index.html" class="active">Todos</a>
+    <a href="stats.html">Stats</a>
+  </nav>
+
+  <main>
+    <h1>My Todos</h1>
+
+    <form id="add-form" novalidate>
+      <input type="text" id="new-todo" placeholder="What needs doing?" aria-label="New todo">
+      <button type="submit" id="add-btn">Add</button>
+    </form>
+    <p id="form-error" class="error" hidden>Please enter a task description.</p>
+
+    <div class="filters" role="group" aria-label="Filter todos">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="active">Active</button>
+      <button class="filter" data-filter="completed">Completed</button>
+    </div>
+
+    <ul id="todo-list" aria-label="Todos"></ul>
+
+    <footer class="list-footer">
+      <span id="items-left">0 items left</span>
+      <button id="clear-completed">Clear completed</button>
+    </footer>
+  </main>
+
+  <div id="confirm-dialog" class="dialog-backdrop" hidden>
+    <div role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="dialog">
+      <h2 id="confirm-title">Confirm delete</h2>
+      <p id="confirm-text">Delete this task?</p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel">Cancel</button>
+        <button id="confirm-delete" class="danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

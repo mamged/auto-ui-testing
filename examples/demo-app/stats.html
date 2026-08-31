@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskBoard — Stats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <span class="brand">TaskBoard</span>
+    <a href="index.html">Todos</a>
+    <a href="stats.html" class="active">Stats</a>
+  </nav>
+
+  <main>
+    <h1>Stats</h1>
+    <div class="stat-tiles">
+      <div class="tile"><span class="stat" id="stat-total">0</span><span class="label">Total tasks</span></div>
+      <div class="tile"><span class="stat" id="stat-done">0</span><span class="label">Completed</span></div>
+      <div class="tile"><span class="stat" id="stat-open">0</span><span class="label">Open</span></div>
+    </div>
+    <p class="hint">Counts reflect the todos stored in this browser.</p>
+  </main>
+
+  <script src="stats.js"></script>
+</body>
+</html>

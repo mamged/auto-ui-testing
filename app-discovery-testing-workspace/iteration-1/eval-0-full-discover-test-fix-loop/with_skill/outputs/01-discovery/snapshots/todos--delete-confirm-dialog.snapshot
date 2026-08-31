@@ -1,6 +1,0 @@
-dialog "Confirm delete" (aria-modal=true, labelledby=confirm-title) — captured OPEN via row Delete click
- heading "Confirm delete"
- generic "Delete \"Review pull requests\"?"   [templated: Delete "<todo text>"?]
- button "Cancel"
- button "Delete" (class=danger)
-backdrop #confirm-dialog.dialog-backdrop visible over dimmed app
