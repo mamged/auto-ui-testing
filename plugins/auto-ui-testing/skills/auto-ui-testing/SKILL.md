@@ -1,18 +1,6 @@
 ---
 name: auto-ui-testing
-description: >
-  Autonomously discover, document, and test a web app's UI by driving a real browser —
-  then fix what's broken in a test→fix→retest loop. Maps every route, view, dialog, and
-  interactive element; writes workflow specs with expected results; executes them with
-  before/after UI comparison; files failures and orchestrates fix agents against the
-  source code until each workflow passes or the retry budget is exhausted (survivors
-  are logged as dead workflows for human review). Use whenever the user wants to
-  explore or map an app's UI, generate or refresh UI/E2E test coverage, verify the
-  UI still works after changes, hunt UI regressions, or auto-fix broken UI
-  workflows — even if they don't say "test", e.g. "check that my app's UI still
-  works", "map my app", "find broken buttons", "make sure no screens broke after
-  this feature". Not for unit/API/backend testing or apps with no browser-reachable
-  UI (CLIs, libraries) — run the project's own test suite for those.
+description: Autonomously discover, document, and test a web app's UI by driving a real browser — then fix what's broken in a test→fix→retest loop. Maps every route, view, dialog, and interactive element; writes workflow specs with expected results; executes them with before/after UI comparison; files failures and orchestrates fix agents against the source code until each workflow passes or the retry budget is exhausted (survivors are logged as dead workflows for human review). Use whenever the user wants to explore or map an app's UI, generate or refresh UI/E2E test coverage, verify the UI still works after changes, hunt UI regressions, or auto-fix broken UI workflows — even if they don't say "test", e.g. "check that my app's UI still works", "map my app", "find broken buttons", "make sure no screens broke after this feature". Not for unit/API/backend testing or apps with no browser-reachable UI (CLIs, libraries) — run the project's own test suite for those.
 ---
 
 # Auto UI Testing

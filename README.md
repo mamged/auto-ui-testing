@@ -40,8 +40,9 @@ for you:
 
 ```
 Install the auto-ui-testing skill from https://github.com/mamged/auto-ui-testing
-— add it as a plugin via the marketplace manifest, or clone the repo and copy
-plugins/auto-ui-testing/skills/auto-ui-testing into ~/.claude/skills/.
+— clone the repo and copy plugins/auto-ui-testing/skills/auto-ui-testing into
+your skills directory (~/.claude/skills for Claude Code, .agents/skills for
+Antigravity), or in Claude Code add it as a plugin via the marketplace manifest.
 ```
 
 ### Claude Code — plugin (recommended)
@@ -70,9 +71,21 @@ Download [`auto-ui-testing.skill`](auto-ui-testing.skill) and add it
 via Settings → Capabilities → Skills (or click *Save skill* on the file card in
 a conversation).
 
+### Google Antigravity
+
+Copy the skill folder into Antigravity's skills directory — per workspace or
+global — then restart the agent session so it re-detects skills:
+
+```bash
+git clone https://github.com/mamged/auto-ui-testing.git
+mkdir -p .agents/skills   # workspace-level; use ~/.gemini/config/skills for global
+cp -R auto-ui-testing/plugins/auto-ui-testing/skills/auto-ui-testing .agents/skills/
+```
+
 ### Other coding agents
 
-The skill is plain markdown. Point your agent at
+SKILL.md is a cross-agent format (Cursor, Codex CLI, Gemini CLI, …) — copy the
+same folder into your agent's skills directory, or just point the agent at
 [`SKILL.md`](plugins/auto-ui-testing/skills/auto-ui-testing/SKILL.md)
 and tell it to follow it; it drives the browser through `agent-browser`.
 
