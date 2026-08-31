@@ -1,0 +1,24 @@
+{
+  "views": [
+    {"id": "todos", "routes": ["/", "/index.html"], "title": "TaskBoard — Todos",
+     "kind": "page", "parent": null, "file": "views/todos.json"},
+    {"id": "todos--delete-confirm-dialog", "routes": [], "title": "Confirm delete",
+     "kind": "dialog", "parent": "todos", "file": "views/todos--delete-confirm-dialog.json",
+     "note": "captured open via row Delete click (after click-calibration correction)"},
+    {"id": "stats", "routes": ["/stats.html"], "title": "TaskBoard — Stats",
+     "kind": "page", "parent": null, "file": "views/stats.json"}
+  ],
+  "edges": [
+    {"from": "todos", "via": "link 'Stats'", "to": "stats"},
+    {"from": "stats", "via": "link 'Todos'", "to": "todos"},
+    {"from": "todos", "via": "button 'Delete \"<todo>\"'", "to": "todos--delete-confirm-dialog",
+     "status": "working (observed)"}
+  ],
+  "skipped": [
+    {"element": "add-todo form real submission (button 'Add' with text)", "reason": "behind form submission",
+     "note": "Phase 3 executes it; no unseen view expected (same-page update)"},
+    {"element": "row checkbox toggle", "reason": "mutating — not probed in discovery"},
+    {"element": "button 'Clear completed'", "reason": "mutating — not probed in discovery"},
+    {"element": "dialog buttons 'Cancel'/'Delete'", "reason": "dialog unreachable (opener inert); Confirm is destructive and never probed in discovery"}
+  ]
+}

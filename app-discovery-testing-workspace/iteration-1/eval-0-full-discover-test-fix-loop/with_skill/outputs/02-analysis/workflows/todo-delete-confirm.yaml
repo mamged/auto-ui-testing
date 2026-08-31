@@ -1,0 +1,35 @@
+id: todo-delete-confirm
+title: Delete a todo through the confirmation dialog
+view: todos
+risk: mutating            # deletes only the fixture its own precondition creates
+blocked: false
+params:
+  todo_text: "QA Delete Fixture"
+preconditions:
+  - workflow: todo-create
+    with: {todo_text: "{todo_text}"}
+steps:
+  - action: click
+    target: {role: button, name: "Delete \"{todo_text}\""}
+  - action: wait_for
+    target: {role: dialog, name: "Confirm delete"}
+  - action: click
+    target: {role: button, name: "Delete", context: "dialog actions (id=confirm-delete)"}
+expected:
+  - assert: dialog_open
+    target: {name: "Confirm delete"}
+    at_step: 2
+    confidence: inferred     # opener observed inert in discovery — this is the intended behavior
+  - assert: dialog_closed
+    target: {name: "Confirm delete"}
+    confidence: inferred
+  - assert: text_absent
+    value: "{todo_text}"
+    confidence: inferred
+  - assert: count_changed
+    target: {kind: list, name: "Todos"}
+    delta: -1
+    confidence: inferred
+  - assert: no_console_errors
+cleanup: []                  # deleting the fixture IS the cleanup
+tags: [crud, dialog, todos]

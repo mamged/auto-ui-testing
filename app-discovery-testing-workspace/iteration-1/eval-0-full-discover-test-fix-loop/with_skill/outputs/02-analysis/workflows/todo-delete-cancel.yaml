@@ -1,0 +1,37 @@
+id: todo-delete-cancel
+title: Open the delete confirmation and cancel — row survives
+view: todos
+risk: mutating            # precondition creates a fixture
+blocked: false
+params:
+  todo_text: "QA Delete-Cancel Fixture"
+preconditions:
+  - workflow: todo-create
+    with: {todo_text: "{todo_text}"}
+steps:
+  - action: click
+    target: {role: button, name: "Delete \"{todo_text}\""}
+  - action: wait_for
+    target: {role: dialog, name: "Confirm delete"}
+  - action: click
+    target: {role: button, name: "Cancel"}
+expected:
+  - assert: dialog_open        # checkpoint after step 2: dialog visible
+    target: {name: "Confirm delete"}
+    at_step: 2
+    confidence: inferred       # discovery observed the opener doing NOTHING — this is intended behavior
+  - assert: dialog_closed
+    target: {name: "Confirm delete"}
+    confidence: inferred
+  - assert: text_present
+    value: "{todo_text}"       # row not deleted
+    confidence: inferred
+  - assert: count_changed
+    target: {kind: list, name: "Todos"}
+    delta: 0
+    confidence: inferred
+  - assert: no_console_errors
+cleanup:
+  - workflow: todo-delete-confirm
+    with: {todo_text: "{todo_text}"}
+tags: [crud, dialog, todos]

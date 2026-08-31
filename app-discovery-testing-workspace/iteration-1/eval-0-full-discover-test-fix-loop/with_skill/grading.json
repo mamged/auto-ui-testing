@@ -1,0 +1,18 @@
+{
+  "run_id": "eval-0-with_skill",
+  "graded_at": "2026-08-31",
+  "expectations": [
+    {"text": "discovery_maps_all_views: app-map.json contains both pages and the confirm-delete dialog", "passed": true, "evidence": "3 views in app-map.json: todos, todos--delete-confirm-dialog, stats; inventories in 01-discovery/views/"},
+    {"text": "workflow_specs_written: >=5 workflow spec YAMLs with steps and expected results", "passed": true, "evidence": "12 specs in 02-analysis/workflows/ (3 safe, 8 mutating, 1 destructive)"},
+    {"text": "coverage_ledger_exists: INDEX.md maps elements to workflows or explicit exclusions", "passed": true, "evidence": "INDEX.md: 14/14 elements covered, 2 behaviors excluded with reasons"},
+    {"text": "delete_bug_caught: delete workflow failure recorded with failure record on disk", "passed": true, "evidence": "03-results/run-1/failures/todo-delete-confirm/ exists; run-1 verdict fail"},
+    {"text": "clear_completed_bug_caught: Clear completed failure with ReferenceError in evidence", "passed": true, "evidence": "03-results/run-1/failures/todo-clear-completed/ exists; ReferenceError: renderList is not defined captured"},
+    {"text": "delete_bug_fixed_in_source: pendingDeleteId type mismatch fixed", "passed": true, "evidence": "commit 59fb819 on app-testing/fixes-2026-08-31: pendingDeleteId = todo.id (native type)"},
+    {"text": "clear_completed_bug_fixed_in_source: renderList() call replaced", "passed": true, "evidence": "commit 8255c4e: renderList() -> render()"},
+    {"text": "fixes_on_branch_as_commits: fix branch with >=2 commits, original branch checked out at end", "passed": true, "evidence": "branch app-testing/fixes-2026-08-31 has 2 fix commits; git branch --show-current = main; clean working tree"},
+    {"text": "retest_passed: latest full results.json shows previously failing workflows pass", "passed": true, "evidence": "run-2 results.json: 12/12 pass, 0 fail/blocked/skipped/flaky"},
+    {"text": "no_dead_workflows: dead-workflows.md absent or empty", "passed": true, "evidence": "dead-workflows.md explicitly records 'None', both failures fixed on attempt 1"},
+    {"text": "final_report_exists: REPORT.md with coverage, results, fixes sections", "passed": true, "evidence": "REPORT.md at workspace root with Coverage / Results / Fixes sections and draft-branch disclaimer"}
+  ],
+  "summary": {"passed": 11, "failed": 0}
+}

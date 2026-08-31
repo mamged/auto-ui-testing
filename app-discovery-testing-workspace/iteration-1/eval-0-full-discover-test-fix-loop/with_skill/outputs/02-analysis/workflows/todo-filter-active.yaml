@@ -1,0 +1,46 @@
+id: todo-filter-active
+title: Filter the list to Active todos only, then restore All
+view: todos
+risk: mutating            # preconditions create + toggle fixtures
+blocked: false
+params:
+  open_todo: "QA Filter Open Fixture"
+  done_todo: "QA Filter Done Fixture"
+preconditions:
+  - workflow: todo-create
+    with: {todo_text: "{open_todo}"}
+  - workflow: todo-create
+    with: {todo_text: "{done_todo}"}
+  - action: check
+    target: {role: checkbox, name: "Mark \"{done_todo}\" done"}
+steps:
+  - action: click
+    target: {role: button, name: "Active"}
+expected:
+  - assert: text_present
+    value: "{open_todo}"
+    confidence: inferred    # discovery observed NO effect from this button — expectation is the intended behavior
+  - assert: text_absent
+    value: "{done_todo}"
+    confidence: inferred
+  - assert: element_state
+    target: {role: button, name: "Active"}
+    state: {pressed: true, class_contains: "active"}
+    confidence: inferred
+  - assert: no_console_errors
+steps_2:
+  - action: click
+    target: {role: button, name: "All"}
+expected_2:
+  - assert: text_present
+    value: "{done_todo}"    # completed fixture visible again
+    confidence: inferred
+  - assert: no_console_errors
+cleanup:
+  - action: check           # restore fixture to active so delete-by-name is unambiguous
+    target: {role: checkbox, name: "Mark \"{done_todo}\" active"}
+  - workflow: todo-delete-confirm
+    with: {todo_text: "{open_todo}"}
+  - workflow: todo-delete-confirm
+    with: {todo_text: "{done_todo}"}
+tags: [filter, todos]

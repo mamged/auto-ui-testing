@@ -1,0 +1,7 @@
+list "Todos" (5 rows), filter=all, "4 items left"
+ listitem unchecked "Review pull requests"
+ listitem unchecked "Update deployment docs"   [seed, toggled active for ownership rule]
+ listitem unchecked "Plan sprint retro"
+ listitem unchecked "QA Clear Open Fixture"    [owned fixture]
+ listitem checked  "QA Clear Done Fixture"     [owned fixture — the only completed row]
+localStorage taskboard.todos: 5 entries, only QA Clear Done Fixture done=true

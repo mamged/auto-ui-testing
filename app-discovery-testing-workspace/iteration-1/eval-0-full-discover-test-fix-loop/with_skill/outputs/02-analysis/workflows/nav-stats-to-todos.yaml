@@ -1,0 +1,23 @@
+id: nav-stats-to-todos
+title: Navigate from Stats back to Todos via the top nav
+view: stats
+risk: safe
+blocked: false
+preconditions:
+  - action: navigate
+    target: /stats.html
+steps:
+  - action: click
+    target: {role: link, name: "Todos"}
+expected:
+  - assert: url_matches
+    value: "(index\\.html|/)$"
+    confidence: observed
+  - assert: element_present
+    target: {role: heading, name: "My Todos"}
+    confidence: observed
+  - assert: element_present
+    target: {role: textbox, name: "New todo"}
+    confidence: observed
+  - assert: no_console_errors
+tags: [navigation]

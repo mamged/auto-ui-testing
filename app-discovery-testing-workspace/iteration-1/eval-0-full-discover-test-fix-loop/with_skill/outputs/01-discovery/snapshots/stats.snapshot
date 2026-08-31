@@ -1,0 +1,10 @@
+navigation
+ generic "TaskBoard"
+ link "Todos" href="index.html"
+ link "Stats" href="stats.html"
+main
+ heading "Stats"
+ stat card: value "0", label "Total tasks"
+ stat card: value "0", label "Completed"
+ stat card: value "0", label "Open"
+ generic "Counts reflect the todos stored in this browser."

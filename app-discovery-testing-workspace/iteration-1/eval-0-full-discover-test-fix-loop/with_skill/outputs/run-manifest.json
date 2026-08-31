@@ -1,0 +1,39 @@
+{
+  "app_url": "http://127.0.0.1:4173",
+  "source_dir": "/Users/mohamedamgad/app-testing-discovery/demo-app",
+  "output_dir": "/Users/mohamedamgad/app-testing-discovery/app-discovery-testing-workspace/iteration-1/eval-0-full-discover-test-fix-loop/with_skill/outputs",
+  "env_confirmation": true,
+  "max_fix_retries": 10,
+  "max_views": 150,
+  "browser_toolset": "claude-browser-pane",
+  "preflight": {
+    "app_reachable": true,
+    "auth": "none — no login screen",
+    "environment": "127.0.0.1 local static server (python http.server on :4173), user confirmed disposable test env; probing allowed",
+    "source_repo": "git repo on branch main, clean working tree",
+    "rebuild_strategy": "static files (index.html/stats.html/app.js/stats.js/style.css) — browser reload picks up edits, no build step",
+    "hover_primitive": "available (computer action=hover)"
+  },
+  "phases": {
+    "discovery": {"status": "done", "views": 3, "finished_at": "2026-08-31T16:32:00+02:00",
+                  "spot_check": "todos + stats re-navigated, inventory matches; dialog view is a DOM capture (opener inert)"},
+    "analysis":  {"status": "done", "workflows": 12, "finished_at": "2026-08-31T16:40:00+02:00"},
+    "testing":   {"status": "done", "current_run": 2,
+                  "run_1": {"pass": 10, "fail": 2, "blocked": 0, "skipped": 0},
+                  "run_2_final_pass": {"pass": 12, "fail": 0, "blocked": 0, "skipped": 0},
+                  "finished_at": "2026-08-31T18:45:00+02:00"},
+    "fix_loop":  {"status": "done", "fixed": ["todo-delete-confirm (59fb819)", "todo-clear-completed (8255c4e)"],
+                  "spec_amended": [], "dead": [],
+                  "repo_restored_to": "main (fix branch app-testing/fixes-2026-08-31 left for review)",
+                  "original_ref": "main", "dirty_tree_at_start": false,
+                  "fix_branch": "app-testing/fixes-2026-08-31",
+                  "source_sanity_check": "'What needs doing?' found in demo-app/index.html",
+                  "reload_path": "static files — hard reload"}
+  },
+  "notes": [
+    "App stores todos in localStorage; clearing localStorage = clean slate (per user).",
+    "Seeded todos present at start: 'Review pull requests' (active), 'Update deployment docs' (completed), 'Plan sprint retro' (active).",
+    "read_page exposes visually-hidden nodes (closed <dialog>, hidden validation message) in the a11y tree — snapshots normalized with that in mind.",
+    "TOOLING: pane clicks must use the most-recent-screenshot coordinate frame (scale = screenshot_width / window.innerWidth; frame changes between captures). ref-based clicks proved unreliable after a window resize. Protocol adopted: JS-read element rect -> convert to screenshot frame -> coordinate click -> verify effect. Early discovery 'element inert' observations were artifacts of this and were corrected in place (see views/todos.json corrections)."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "run": 2,
+  "started_at": "2026-08-31T18:25:00+02:00",
+  "purpose": "final full Phase 3 pass at fix-loop exit — authoritative result",
+  "app_commit": "8255c4e (branch app-testing/fixes-2026-08-31)",
+  "masks_added": [],
+  "workflows": [
+    {"id": "nav-todos-to-stats", "verdict": "pass", "flaky": false},
+    {"id": "nav-stats-to-todos", "verdict": "pass", "flaky": false},
+    {"id": "todo-create-empty-invalid", "verdict": "pass", "flaky": false},
+    {"id": "todo-create", "verdict": "pass", "flaky": false,
+     "notes": "cleanup now completes through the UI delete dialog (no LS-reset fallback needed)"},
+    {"id": "todo-toggle-complete", "verdict": "pass", "flaky": false},
+    {"id": "todo-filter-active", "verdict": "pass", "flaky": false},
+    {"id": "todo-filter-completed", "verdict": "pass", "flaky": false},
+    {"id": "todo-delete-cancel", "verdict": "pass", "flaky": false},
+    {"id": "todo-delete-confirm", "verdict": "pass", "flaky": false,
+     "notes": "FIXED since run-1 (commit 59fb819): row removed from DOM and localStorage, count -1, dialog closes"},
+    {"id": "todo-persistence-reload", "verdict": "pass", "flaky": false},
+    {"id": "stats-reflects-todos", "verdict": "pass", "flaky": false, "notes": "5/2/3 matched across views"},
+    {"id": "todo-clear-completed", "verdict": "pass", "flaky": false,
+     "notes": "FIXED since run-1 (commit 8255c4e): completed fixture removed from list+storage, zero page errors (fresh error-listener); ownership adaptation applied as in run-1"}
+  ]
+}

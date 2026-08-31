@@ -1,0 +1,7 @@
+list "Todos" (4 rows), filter=all, "3 items left"   <-- UNCHANGED after confirm-delete
+ listitem checkbox unchecked "Review pull requests" + button Delete
+ listitem checkbox checked "Update deployment docs" (done) + button Delete
+ listitem checkbox unchecked "Plan sprint retro" + button Delete
+ listitem checkbox unchecked "QA Delete Fixture" + button Delete   <-- should be gone
+dialog #confirm-dialog hidden (closed again after confirm click — mid-workflow it was open with text: Delete "QA Delete Fixture"?)
+localStorage taskboard.todos: still 4 entries incl QA Delete Fixture   <-- should be 3

@@ -1,0 +1,33 @@
+{
+  "skill_name": "app-discovery-testing",
+  "evals": [
+    {
+      "id": 0,
+      "eval_name": "full-discover-test-fix-loop",
+      "prompt": "My web app is running at http://127.0.0.1:4173 and its source code is in /Users/mohamedamgad/app-testing-discovery/demo-app. Discover all of its screens and workflows, document them, test every workflow against what should happen, and fix anything that's broken. Put your artifacts in /Users/mohamedamgad/app-testing-discovery/artifacts/eval-0-workspace.",
+      "expected_output": "Complete workspace: app map covering both pages + the confirm-delete dialog; per-view docs; workflow specs with expected results; test run that catches the two seeded bugs (delete button doesn't remove the item; Clear completed throws a console error and doesn't refresh the list); fix loop repairs both on a git branch; retest passes; final report.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "eval_name": "discovery-only-mapping",
+      "prompt": "Can you map the UI of my app at http://127.0.0.1:4173? Just document every screen, dialog, button and what each one does — don't change any code.",
+      "expected_output": "Discovery + analysis artifacts only (no fix loop): both pages, nav edges, the add form with validation, filters, the delete confirmation dialog captured as an overlay view, risk labels on delete/clear actions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "blocker-login-wall",
+      "prompt": "Discover and test my app at http://127.0.0.1:4173 — note that the /admin section needs a login and there's a 'Connect Slack' integration button in settings. Use DOM mode.",
+      "expected_output": "Agent crawls everything public; records the login wall and the Slack integration as blockers in blockers.md with exact user actions (log in yourself / connect it yourself — no credential requests in chat); marks gated views/workflows blocked: user-action-required; specs credential forms for invalid-submission only; surfaces open blockers at the top of REPORT.md; resumes and verifies only after the user confirms.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "retest-existing-workflows",
+      "prompt": "I refactored some of the todo logic in /Users/mohamedamgad/app-testing-discovery/demo-app (app served at http://127.0.0.1:4173). There are existing workflow specs from a previous run — re-run the UI tests and tell me what regressed. Don't fix anything yet.",
+      "expected_output": "Skips discovery/analysis (artifacts exist), executes Phase 3 only, reports pass/fail per workflow with failure records, no source edits.",
+      "files": []
+    }
+  ]
+}

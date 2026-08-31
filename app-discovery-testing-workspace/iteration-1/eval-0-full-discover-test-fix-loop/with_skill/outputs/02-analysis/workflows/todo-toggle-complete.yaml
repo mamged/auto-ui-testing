@@ -1,0 +1,43 @@
+id: todo-toggle-complete
+title: Toggle a todo completed and back via its checkbox
+view: todos
+risk: mutating
+blocked: false
+params:
+  todo_text: "QA Toggle Fixture"
+preconditions:
+  - workflow: todo-create
+    with: {todo_text: "{todo_text}"}
+steps:
+  - action: check
+    target: {role: checkbox, name: "Mark \"{todo_text}\" done"}
+  - action: wait_for
+    target: {role: checkbox, name: "Mark \"{todo_text}\" active"}
+expected:
+  - assert: element_state
+    target: {role: checkbox, name: "Mark \"{todo_text}\" active"}
+    state: {checked: true}
+    confidence: inferred      # accessible-name flip pattern seen on seeded rows
+  - assert: snapshot_diff_contains
+    value: "items left"        # items-left counter must decrement by 1
+    confidence: inferred
+  - assert: no_console_errors
+  # second leg: untoggle restores the fixture to active
+  - assert: workflow_continues
+steps_2:                       # executed after expected block 1 (executor note: run as one workflow, two checkpoints)
+  - action: check
+    target: {role: checkbox, name: "Mark \"{todo_text}\" active"}
+expected_2:
+  - assert: element_state
+    target: {role: checkbox, name: "Mark \"{todo_text}\" done"}
+    state: {checked: false}
+    confidence: inferred
+  - assert: no_console_errors
+cleanup:
+  - workflow: todo-delete-confirm
+    with: {todo_text: "{todo_text}"}
+notes: >
+  Two-checkpoint workflow: mark done (items-left -1, strikethrough, name flips),
+  then mark active again (state restored). Counter assertions are verified by
+  reading the footer text before/after each leg (expected delta -1 then +1).
+tags: [crud, todos, counter]

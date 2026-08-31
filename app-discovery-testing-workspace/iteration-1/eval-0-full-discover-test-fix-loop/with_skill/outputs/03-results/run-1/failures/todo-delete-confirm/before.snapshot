@@ -1,0 +1,7 @@
+list "Todos" (4 rows), filter=all, "3 items left"
+ listitem checkbox unchecked "Review pull requests" + button Delete
+ listitem checkbox checked "Update deployment docs" (done) + button Delete
+ listitem checkbox unchecked "Plan sprint retro" + button Delete
+ listitem checkbox unchecked "QA Delete Fixture" + button Delete
+dialog #confirm-dialog hidden
+localStorage taskboard.todos: 4 entries incl {"text":"QA Delete Fixture","done":false}
