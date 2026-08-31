@@ -1,0 +1,17 @@
+{
+  "name": "auto-ui-testing",
+  "version": "1.0.0",
+  "owner": {
+    "name": "mamged"
+  },
+  "description": "Agent skill that discovers, documents, tests, and auto-fixes a web app's UI in a test→fix→retest loop",
+  "plugins": [
+    {
+      "name": "app-discovery-testing",
+      "displayName": "App Discovery & Testing",
+      "description": "Discover a web app's UI with a browser, document workflows with expected results, test them, and fix failures in a bounded fix→retest loop",
+      "version": "1.0.0",
+      "source": "./plugins/app-discovery-testing"
+    }
+  ]
+}
