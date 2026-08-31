@@ -33,6 +33,17 @@ never pass through chat.
 
 ## Install
 
+### Easiest: just ask your AI agent
+
+Paste this into Claude Code (or any coding agent) and it will install the skill
+for you:
+
+```
+Install the auto-ui-testing skill from https://github.com/mamged/auto-ui-testing
+— add it as a plugin via the marketplace manifest, or clone the repo and copy
+plugins/auto-ui-testing/skills/auto-ui-testing into ~/.claude/skills/.
+```
+
 ### Claude Code — plugin (recommended)
 
 ```bash
