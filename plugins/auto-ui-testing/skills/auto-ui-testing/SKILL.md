@@ -1,5 +1,5 @@
 ---
-name: app-discovery-testing
+name: auto-ui-testing
 description: >
   Autonomously discover, document, and test a web app's UI by driving a real browser —
   then fix what's broken in a test→fix→retest loop. Maps every route, view, dialog, and
@@ -15,7 +15,7 @@ description: >
   UI (CLIs, libraries) — run the project's own test suite for those.
 ---
 
-# App Discovery & Testing
+# Auto UI Testing
 
 Discover a running web app's entire UI with a browser, turn what you find into
 documented workflows with expected results, execute those workflows as tests, and run

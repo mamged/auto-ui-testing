@@ -37,17 +37,17 @@ never pass through chat.
 
 ```bash
 claude plugin marketplace add mamged/auto-ui-testing
-claude plugin install app-discovery-testing@auto-ui-testing
+claude plugin install auto-ui-testing@auto-ui-testing
 ```
 
 The skill then triggers automatically on matching requests, or explicitly via
-`/app-discovery-testing:app-discovery-testing`.
+`/auto-ui-testing:auto-ui-testing`.
 
 ### Claude Code — manual copy
 
 ```bash
 git clone https://github.com/mamged/auto-ui-testing.git
-cp -r auto-ui-testing/plugins/app-discovery-testing/skills/app-discovery-testing ~/.claude/skills/
+cp -r auto-ui-testing/plugins/auto-ui-testing/skills/auto-ui-testing ~/.claude/skills/
 ```
 
 (Use a project's `.claude/skills/` instead of `~/.claude/skills/` to share it
@@ -55,14 +55,14 @@ with your team through that repo.)
 
 ### Claude apps (claude.ai / desktop)
 
-Download [`app-discovery-testing.skill`](app-discovery-testing.skill) and add it
+Download [`auto-ui-testing.skill`](auto-ui-testing.skill) and add it
 via Settings → Capabilities → Skills (or click *Save skill* on the file card in
 a conversation).
 
 ### Other coding agents
 
 The skill is plain markdown. Point your agent at
-[`SKILL.md`](plugins/app-discovery-testing/skills/app-discovery-testing/SKILL.md)
+[`SKILL.md`](plugins/auto-ui-testing/skills/auto-ui-testing/SKILL.md)
 and tell it to follow it; it drives the browser through `agent-browser`.
 
 ## Usage
@@ -118,11 +118,11 @@ skill was validated: 3 views, 12 workflows, both bugs fixed in one attempt each,
 
 ```
 .claude-plugin/marketplace.json        Claude Code plugin marketplace manifest
-plugins/app-discovery-testing/         the plugin
+plugins/auto-ui-testing/               the plugin
   plugin.json
-  skills/app-discovery-testing/        the skill (SKILL.md + references/ + scripts/)
+  skills/auto-ui-testing/              the skill (SKILL.md + references/ + scripts/)
 examples/demo-app/                     seeded-bug demo target for trying the skill
-app-discovery-testing.skill            packaged skill for claude.ai / desktop upload
+auto-ui-testing.skill                  packaged skill for claude.ai / desktop upload
 ```
 
 ## License

@@ -1,6 +1,6 @@
 {
-  "name": "app-discovery-testing",
-  "displayName": "App Discovery & Testing",
+  "name": "auto-ui-testing",
+  "displayName": "Auto UI Testing",
   "version": "1.0.0",
   "description": "Discover a web app's UI with a browser, document workflows with expected results, test them, and fix failures in a bounded fix→retest loop"
 }

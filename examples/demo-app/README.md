@@ -1,7 +1,7 @@
 # TaskBoard — seeded-bug demo target
 
 A tiny two-page todo app (vanilla JS + localStorage) for trying the
-app-discovery-testing skill. It contains **two deliberately seeded bugs**:
+auto-ui-testing skill. It contains **two deliberately seeded bugs**:
 
 1. **Silent delete failure** — `app.js` stores `pendingDeleteId = String(todo.id)`
    but the confirm handler filters with strict equality against numeric ids, so
